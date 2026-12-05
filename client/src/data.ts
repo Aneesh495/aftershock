@@ -90,6 +90,7 @@ export function clearPreparedExport():void {
 }
 export function download(rows: Record<string,unknown>[], name: string): void {
   if (!rows.length) return;
+  const trigger=document.activeElement;
   const columns = [...new Set(rows.flatMap(r => Object.keys(r)))];
   const quote = (v: unknown): string => {
     let text = v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
@@ -103,4 +104,14 @@ export function download(rows: Record<string,unknown>[], name: string): void {
   const anchor = document.createElement('a');
   anchor.id='prepared-export';anchor.className='download-toast';anchor.textContent=`Save CSV (${rows.length} rows)`;
   anchor.href = url; anchor.download = `${name}.csv`;document.body.append(anchor);
+  const restoreFocus=()=>{
+    if(trigger instanceof HTMLElement&&trigger.isConnected&&trigger!==document.body)trigger.focus({preventScroll:true});
+  };
+  // The confirmation link is appended after the app; move keyboard focus to it.
+  anchor.addEventListener('click',restoreFocus);
+  anchor.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    event.preventDefault();clearPreparedExport();restoreFocus();
+  });
+  anchor.focus({preventScroll:true});
 }
