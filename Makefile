@@ -27,6 +27,6 @@ demo:
 acceptance:
 	$(PY) aftershock acceptance --run-id $(RUN_ID) --profile $(PROFILE)
 verify:
-	$(PY) aftershock verify --evidence $(EVIDENCE) --expected-source $(EXPECTED_SOURCE)
+	$(PY) aftershock verify --evidence "$(EVIDENCE)" --expected-source "$(EXPECTED_SOURCE)"
 release:
-	$(PY) aftershock release --evidence $(EVIDENCE)
+	$(PY) aftershock release --evidence "$(EVIDENCE)"
