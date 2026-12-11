@@ -27,6 +27,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y graphviz
       - run: make bootstrap
       - run: make test build docs stress
+      - run: node --test client/tests/*.test.mjs
       - run: uv build --out-dir .agent-local/packages
         env:
           UV_CACHE_DIR: .agent-local/uv-cache
