@@ -2,7 +2,7 @@
 
 A research atlas of pandemic-era trajectories across mortality, employment, economic output, education, health services, surveys, policy and aggregate biological evidence.
 
-[Open the live atlas](https://aneesh495.github.io/aftershock-atlas/) · [Preview releases](https://github.com/Aneesh495/aftershock-atlas/releases)
+[Open the live atlas](https://aneesh495.github.io/aftershock/) · [Preview releases](https://github.com/Aneesh495/aftershock/releases)
 
 ![Aftershock Atlas comparing US and UK mortality trajectories](docs/media/atlas-desktop.jpg)
 
