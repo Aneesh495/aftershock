@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - run: npm ci --prefix client
@@ -35,7 +35,7 @@ jobs:
         with:
           version: '0.9.8'
           enable-cache: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - run: sudo apt-get update -qq && sudo apt-get install -y graphviz
