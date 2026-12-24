@@ -25,6 +25,8 @@ def proper_scores(y, mean, sd, lower=None, upper=None) -> dict:
     crps = sd * (z * (2 * norm.cdf(z) - 1) + 2 * norm.pdf(z) - 1 / math.sqrt(math.pi))
     lo = mean - norm.ppf(.95) * sd if lower is None else finite_vector(lower)
     hi = mean + norm.ppf(.95) * sd if upper is None else finite_vector(upper)
+    if lo.shape != y.shape or hi.shape != y.shape or np.any(lo > hi):
+        raise ValueError("Interval bounds must match observations and be ordered")
     interval = hi - lo + 20 * (lo - y) * (y < lo) + 20 * (y - hi) * (y > hi)
     return {"n": len(y), "mae": float(np.mean(abs(y - mean))), "rmse": float(np.mean((y - mean) ** 2) ** .5),
             "gaussian_nll": float(nll.mean()), "crps": float(crps.mean()), "interval_score_90": float(interval.mean()),
