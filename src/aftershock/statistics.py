@@ -37,6 +37,8 @@ def conformal_multiplier(y, mean, sd, coverage: float = .9) -> float:
     if not 0 < coverage < 1:
         raise ValueError("Invalid coverage")
     y, mean, sd = (finite_vector(v) for v in (y, mean, sd))
+    if y.shape != mean.shape or y.shape != sd.shape:
+        raise ValueError("Calibration observations, means and deviations must align")
     if len(y) < 10 or (sd <= 0).any():
         raise ValueError("Calibration needs at least ten valid observations")
     scores = np.sort(abs(y - mean) / sd)
@@ -106,7 +108,7 @@ def fit_negative_binomial(design, counts, exposure=None, iterations: int = 100) 
 
 def negative_binomial_nll(counts, mean, dispersion: float) -> float:
     y, mu = finite_vector(counts), finite_vector(mean)
-    if (y < 0).any() or (mu <= 0).any() or dispersion <= 0:
+    if y.shape != mu.shape or (y < 0).any() or (mu <= 0).any() or not math.isfinite(dispersion) or dispersion <= 0:
         raise ValueError("Invalid count likelihood")
     size = 1 / dispersion
     ll = gammaln(y + size) - gammaln(size) - gammaln(y + 1)
