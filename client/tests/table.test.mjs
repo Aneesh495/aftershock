@@ -23,3 +23,20 @@ test('a bound already in the ten-column window remains adjacent to its peer', ()
 test('rows without paired bounds keep the existing ten-column limit', () => {
   assert.deepEqual(headers(table([{ ...columns, extra: 'not shown' }])), Object.keys(columns));
 });
+
+test('visible later rows can supply columns and paired intervals omitted by the first row', () => {
+  const rows = [
+    { ...columns },
+    { ...columns, lower: 0.125, upper: 0.875 },
+  ];
+  assert.deepEqual(headers(table(rows, 2)).slice(-2), ['lower','upper']);
+  assert.deepEqual(headers(table(rows, 1)), Object.keys(columns));
+  assert.match(table(rows, 2), /0\.125/);
+  assert.match(table(rows, 2), /0\.875/);
+});
+
+test('cells with a structured value are not coerced into a misleading string', () => {
+  const rows = [{ label: 'A', value: 1 }, { label: 'B', value: { lower: 2, upper: 3 } }];
+  assert.doesNotMatch(table(rows), /\[object Object\]/);
+  assert.match(table(rows), /Unavailable/);
+});
